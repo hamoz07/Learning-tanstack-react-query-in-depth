@@ -7,7 +7,7 @@ const BASE_URL = import.meta.env.VITE_API_URL;
 export const getPosts = async ({ poststatus, pagination }: { poststatus: post_statustypes; pagination: number }): Promise<poststypes[]> => {
   if (poststatus === "all") {
     const response = await axios.get<poststypes[]>(`${BASE_URL}
-/posts?_page=${pagination}&_limit=5`)
+/posts?page=${pagination}&limit=5`)
     return response.data;
   } else {
     const response = await axios.get<poststypes[]>(`${BASE_URL}
