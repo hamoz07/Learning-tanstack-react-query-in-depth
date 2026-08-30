@@ -2,7 +2,7 @@ import { Table, Form, ButtonGroup, Button } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import useGetPosts, { getPosts } from "../hooks/useGetPosts";
 import { useEffect, useState } from "react";
-import type { post_statustypes, poststypes } from "../types/PostsTypes";
+import type { post_statustypes } from "../types/PostsTypes";
 import useGetSearch from "../hooks/useSearch";
 import { useQueryClient } from "@tanstack/react-query";
 import useUpdateRate from "../hooks/useUpdateRate";
@@ -14,7 +14,7 @@ function PostsList({ selectedStatus, q }: { selectedStatus: post_statustypes; q:
   const initClient = useQueryClient();
   const results = useGetSearch({ q });
   const posts = useGetPosts({ poststatus: selectedStatus, pagination: paginate });
-  const { data, isLoading, isError , isStale, refetch, isRefetching } = posts;
+  const { data, isLoading, isError } = posts;
   const updateRate = useUpdateRate();
   const {mutate: removePost} = useRemovePost()
 

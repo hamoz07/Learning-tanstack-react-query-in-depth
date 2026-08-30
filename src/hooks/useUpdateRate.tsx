@@ -27,7 +27,7 @@ const useUpdateRate = (): UseMutationResult<poststypes, AxiosError, updateRate> 
             }
 
         },
-        onError: (error, data, rollback) => {
+        onError: (_, __, rollback) => {
             if (rollback) {
                 rollback();
             }

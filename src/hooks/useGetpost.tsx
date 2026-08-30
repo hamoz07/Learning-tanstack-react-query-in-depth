@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient,type UseQueryResult} from "@tanstack/react-query"
 import axios, { AxiosError } from "axios"
-import type { post_statustypes, poststypes } from "../types/PostsTypes";
+import type { poststypes } from "../types/PostsTypes";
 
 export const getPost = async (id: string): Promise<poststypes> => {
   const response = await axios.get<poststypes>(`http://localhost:3005/posts/${id}`)

@@ -1,4 +1,4 @@
-import { keepPreviousData, useQuery, type UseQueryResult } from "@tanstack/react-query"
+import { useQuery, type UseQueryResult } from "@tanstack/react-query"
 import axios from "axios"
 import type { post_statustypes, poststypes } from "../types/PostsTypes";
 

@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient,type UseQueryResult} from "@tanstack/react-query"
-import axios, { AxiosError } from "axios"
-import type { AddCommentData, PostComment } from "../types/PostsTypes";
+import axios from "axios"
+import type { AddCommentData } from "../types/PostsTypes";
 
 export const getComments = async (postId: string,signal: AbortSignal): Promise<AddCommentData[]> => {
   const response = await axios.get<AddCommentData[]>(`http://localhost:3005/comments?postId=${postId}&_sort=id&_order=desc`, { signal })

@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient, type UseMutationResult, type UseQueryResult } from "@tanstack/react-query"
+import { useMutation, useQueryClient, type UseMutationResult } from "@tanstack/react-query"
 import axios, { AxiosError } from "axios"
 import type { PostComment, AddCommentData } from "../types/PostsTypes";
 
