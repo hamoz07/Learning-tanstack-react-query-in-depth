@@ -1,4 +1,4 @@
-import { useQuery, useQueryClient,type UseQueryResult} from "@tanstack/react-query"
+import { useQuery,type UseQueryResult} from "@tanstack/react-query"
 import axios from "axios"
 import type { AddCommentData } from "../types/PostsTypes";
 
