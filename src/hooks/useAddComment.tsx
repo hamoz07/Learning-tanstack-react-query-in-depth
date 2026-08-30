@@ -2,9 +2,11 @@ import { useMutation, useQueryClient, type UseMutationResult } from "@tanstack/r
 import axios, { AxiosError } from "axios"
 import type { PostComment, AddCommentData } from "../types/PostsTypes";
 
+const BASE_URL = import.meta.env.VITE_API_URL;
 
 export const AddComment = async (data: PostComment): Promise<AddCommentData> => {
-  const response = await axios.post<AddCommentData>(`http://localhost:3005/comments`, data)
+  const response = await axios.post<AddCommentData>(`${BASE_URL}
+/comments`, data)
   return response.data;
 }
 

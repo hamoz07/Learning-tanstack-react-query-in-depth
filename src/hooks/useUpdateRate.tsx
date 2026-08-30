@@ -2,8 +2,11 @@ import { useMutation, useQueryClient, type UseMutationResult } from "@tanstack/r
 import axios, { AxiosError } from "axios";
 import type { poststypes, updateRate } from "../types/PostsTypes";
 
+const BASE_URL = import.meta.env.VITE_API_URL;
+
 const updateRate = async (data: updateRate): Promise<poststypes> => {
-    const response = await axios.patch<poststypes>(`http://localhost:3005/posts/${data.postId}`, { topRate: data.topRate });
+    const response = await axios.patch<poststypes>(`${BASE_URL}
+/posts/${data.postId}`, { topRate: data.topRate });
     return response.data;
 }
 

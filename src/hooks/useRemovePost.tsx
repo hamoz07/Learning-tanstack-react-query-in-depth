@@ -6,8 +6,11 @@ interface DeletePostParams {
   pageNumber?: number;
 }
 
+const BASE_URL = import.meta.env.VITE_API_URL;
+
 const deletePost = async ({ id }: DeletePostParams) => {
-  const deleteRequest = await axios.delete(`http://localhost:3005/posts/${id}`);
+  const deleteRequest = await axios.delete(`${BASE_URL}
+/posts/${id}`);
   return deleteRequest.data;
 };
 

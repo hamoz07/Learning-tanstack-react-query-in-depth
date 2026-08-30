@@ -1,9 +1,10 @@
 import { useQuery, useQueryClient,type UseQueryResult} from "@tanstack/react-query"
 import axios, { AxiosError } from "axios"
 import type { poststypes } from "../types/PostsTypes";
-
+const BASE_URL = import.meta.env.VITE_API_URL;
 export const getPost = async (id: string): Promise<poststypes> => {
-  const response = await axios.get<poststypes>(`http://localhost:3005/posts/${id}`)
+  const response = await axios.get<poststypes>(`${BASE_URL}
+/posts/${id}`)
   return response.data;
 }
 

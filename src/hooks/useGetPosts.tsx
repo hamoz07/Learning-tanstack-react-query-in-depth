@@ -2,12 +2,16 @@ import { useQuery, type UseQueryResult } from "@tanstack/react-query"
 import axios from "axios"
 import type { post_statustypes, poststypes } from "../types/PostsTypes";
 
+const BASE_URL = import.meta.env.VITE_API_URL;
+
 export const getPosts = async ({ poststatus, pagination }: { poststatus: post_statustypes; pagination: number }): Promise<poststypes[]> => {
   if (poststatus === "all") {
-    const response = await axios.get<poststypes[]>(`http://localhost:3005/posts?_page=${pagination}&_limit=5`)
+    const response = await axios.get<poststypes[]>(`${BASE_URL}
+/posts?_page=${pagination}&_limit=5`)
     return response.data;
   } else {
-    const response = await axios.get<poststypes[]>(`http://localhost:3005/posts?status=${poststatus}`)
+    const response = await axios.get<poststypes[]>(`${BASE_URL}
+/posts?status=${poststatus}`)
     return response.data;
   }
 }
